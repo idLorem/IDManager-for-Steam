@@ -1,5 +1,7 @@
 # IDManager for Steam
 
+[![Release](https://img.shields.io/github/v/release/idLorem/IDManager-for-Steam)](../../releases/latest) [![License](https://img.shields.io/github/license/idLorem/IDManager-for-Steam)](LICENSE) [![Downloads](https://img.shields.io/github/downloads/idLorem/IDManager-for-Steam/total)](../../releases)
+
 [English](#idmanager-for-steam) · [Русский](#ru)
 
 Portable Windows app (Electron) for managing Steam custom profile URLs (`steamcommunity.com/id/<name>`):
