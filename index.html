@@ -30,7 +30,7 @@
 }
 *{box-sizing:border-box}
 html{height:100%}body{min-height:100%}
-html{scroll-padding-top:100px}
+html{scroll-padding-top:64px}
 body{margin:0;background:var(--bg);color:var(--fg);font:14px/20px var(--sans);-webkit-font-smoothing:antialiased}
 ::-webkit-scrollbar{width:12px;height:12px}
 ::-webkit-scrollbar-thumb{background:var(--line2);border:4px solid transparent;border-radius:6px;background-clip:content-box}
@@ -38,12 +38,12 @@ body{margin:0;background:var(--bg);color:var(--fg);font:14px/20px var(--sans);-w
 ::selection{background:var(--acc);color:var(--onacc)}
 .app{max-width:880px;margin:0 auto;padding:16px 32px 64px;display:flex;flex-direction:column;gap:20px}
 
-header{position:sticky;top:0;z-index:4;background:var(--bg);border-bottom:1px solid var(--line)}
-header .in{display:flex;align-items:center;justify-content:center;gap:16px;max-width:880px;height:44px;margin:0 auto;padding:0 32px}
-h1{display:flex;align-items:center;gap:4px;margin:0;font-size:17px;line-height:24px;font-weight:600;letter-spacing:-.01em;white-space:nowrap}
+header{display:flex;align-items:center;justify-content:space-between;padding:0 max(32px,calc(50% - 408px));position:sticky;top:0;z-index:4;background:var(--bg);border-bottom:1px solid var(--line)}
+header .in{display:flex;align-items:center;height:48px}
+h1{display:flex;align-items:center;gap:8px;margin:0;font-size:17px;line-height:24px;font-weight:600;letter-spacing:-.01em;white-space:nowrap}
 .logo{flex:none;width:24px;height:24px;border-radius:5px}
 /* sections menu under the logo: stays on top, the button of the section in view is marked */
-.tabs{display:flex;justify-content:center;gap:4px;max-width:880px;margin:0 auto;padding:0 32px 6px}
+.tabs{display:flex;gap:4px;margin-right:-14px}
 .tabs button{position:relative;height:32px;padding:0 14px;border:0;border-radius:4px;background:none;color:var(--fg2);font:400 14px var(--sans);cursor:pointer;transition:background-color .1s var(--ease),color .1s var(--ease)}
 .tabs button:hover{background:var(--hover);color:var(--fg)}
 .tabs button.on{color:var(--fg);font-weight:600}
@@ -60,7 +60,7 @@ h1{display:flex;align-items:center;gap:4px;margin:0;font-size:17px;line-height:2
 #menu[hidden]{display:block;visibility:hidden;opacity:0;transform:scale(.85) translateY(12px);pointer-events:none;transition:opacity .15s var(--ease),transform .15s var(--ease),visibility 0s .15s}
 .mrow{display:flex;align-items:center;justify-content:space-between;gap:12px;height:36px;font:500 13px var(--sans);color:var(--fg2)}
 .mrow .lang,.mrow .icon{margin:0}
-label.mrow{cursor:pointer}
+label.mrow{margin:0;cursor:pointer}
 .mrow input[type=checkbox]{margin:0}
 .mlinks{display:flex;flex-direction:column;gap:2px;margin-top:8px;padding-top:8px;border-top:1px solid var(--line)}
 .mlinks .btn{justify-content:flex-start;text-align:left}
@@ -86,7 +86,7 @@ label.mrow{cursor:pointer}
 .cap{margin:0 0 16px;font-size:12px;line-height:16px;color:var(--mut);text-wrap:pretty}
 .field{margin-top:12px}
 label{display:block;margin-bottom:4px;font-size:12px;line-height:16px;color:var(--fg2)}
-.hint{margin-top:4px;font-size:12px;line-height:16px;color:var(--mut);text-wrap:pretty}
+.hint{margin:4px 0 0;font-size:12px;line-height:16px;color:var(--mut);text-wrap:pretty}
 input,select{width:100%;height:34px;padding:0 12px;border:1px solid var(--line);border-bottom-color:var(--strong);border-radius:4px;background:var(--field);color:var(--fg);font:14px var(--sans);transition:background-color .15s var(--ease)}
 input:hover,select:hover{background:var(--ctlh)}
 input:focus,select:focus,textarea:focus{outline:0;background:var(--fieldf);border-bottom-color:var(--acc);box-shadow:inset 0 -1px 0 var(--acc)}
@@ -99,7 +99,7 @@ button:focus-visible,input[type=checkbox]:focus-visible,input[type=range]:focus-
 .pre input{border:0;background:none;padding:0 12px 0 0;font-family:var(--mono);font-size:13px;outline:0}
 
 /* the swap: who gives, which ID moves, who receives */
-.flow{display:grid;grid-template-columns:1fr auto 1fr;align-items:center;gap:16px;margin:16px 0;padding:16px;border:1px solid var(--line);border-radius:6px;background:var(--ctla)}
+.flow{display:grid;grid-template-columns:minmax(0,auto) minmax(200px,1fr) minmax(0,auto);align-items:center;gap:16px;margin:16px 0;padding:16px;border:1px solid var(--line);border-radius:6px;background:var(--ctla)}
 .node{display:flex;align-items:center;gap:8px;min-width:0}
 .node.r{justify-content:flex-end}
 .who{display:flex;flex-direction:column;min-width:0}
@@ -107,21 +107,22 @@ button:focus-visible,input[type=checkbox]:focus-visible,input[type=range]:focus-
 .who b,.who small{overflow:hidden;text-overflow:ellipsis;white-space:nowrap;max-width:100%}
 .who b{font-weight:400}
 .who small{font:12px/16px var(--mono);color:var(--mut)}
-.hd{display:flex;align-items:center;justify-content:space-between;gap:16px;min-height:32px}
+.hd{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:8px 16px;min-height:32px}
 .dot{flex:none;width:8px;height:8px;border-radius:50%;background:none;box-shadow:inset 0 0 0 1px var(--line2);transition:background-color .3s var(--ease)}
 .dot.on{background:var(--acc);box-shadow:none}.dot.done{background:var(--pos);box-shadow:none}
 .link{position:relative;display:flex;align-items:center;justify-content:center;min-width:200px}
 .link::before{content:"";position:absolute;left:0;right:8px;top:50%;height:1px;background:var(--line2)}
 .link::after{content:"";position:absolute;right:0;top:50%;width:6px;height:6px;margin-top:-3px;border-top:1px solid var(--mut);border-right:1px solid var(--mut);transform:rotate(45deg)}
-.chip{position:relative;max-width:100%;padding:4px 12px;border:1px solid var(--line2);border-radius:4px;background:var(--card);font:12px/16px var(--mono);color:var(--fg);overflow:hidden;text-overflow:ellipsis;white-space:nowrap;transition:border-color .3s var(--ease)}
+.chip{position:relative;max-width:100%;padding:4px 12px;border:1px solid var(--acc);border-radius:4px;background:var(--card);font:12px/16px var(--mono);color:var(--fg);overflow:hidden;text-overflow:ellipsis;white-space:nowrap;transition:border-color .3s var(--ease)}
 .chip.done{border-color:var(--pos)}.chip i{font-style:normal;color:var(--mut)}
-.move{display:flex;flex-wrap:wrap;align-items:baseline;gap:4px 12px;margin:0 0 16px;padding:12px 16px;border:1px solid var(--line);border-radius:6px;background:var(--ctl);font:13px/20px var(--sans);color:var(--fg2)}
+.move{display:flex;flex-wrap:wrap;align-items:baseline;gap:4px 12px;margin:0 0 16px;font:13px/20px var(--sans);color:var(--fg2)}
 .move code{font:500 15px/20px var(--mono);color:var(--fg)}
 .move code.auto{font:13px/20px var(--sans);color:var(--mut)}
-.move.done{border-color:var(--pos)}
+.move.done code{color:var(--pos)}
 .lose{flex-basis:100%;font-size:12px;line-height:16px;color:var(--neg)}
 
-.bar{display:flex;align-items:center;gap:12px}
+.bar{display:flex;flex-wrap:wrap;align-items:center;gap:8px}
+.bar label{margin:0 4px 0 0}#fnd .bar p{flex-basis:100%;margin:4px 0 0}
 .bar p{margin:0 0 0 4px;font-size:12px;line-height:16px;color:var(--mut);text-wrap:pretty}
 .btn{white-space:nowrap;height:32px;padding:0 16px;border:1px solid transparent;border-radius:4px;background:var(--acc);color:var(--onacc);font:400 14px var(--sans);cursor:pointer;transition:background-color .1s var(--ease),border-color .1s var(--ease),color .1s var(--ease),opacity .1s var(--ease)}
 .btn:hover{background:var(--acch)}.btn:active{background:var(--acca);color:var(--onacc)}
@@ -136,15 +137,16 @@ button:focus-visible,input[type=checkbox]:focus-visible,input[type=range]:focus-
 .btn.ghost:hover{opacity:1;background:var(--hover);color:var(--fg)}
 
 .btns{display:flex;flex-wrap:wrap;gap:8px}
-#prog{margin:12px 0 0;font:12px/16px var(--mono);color:var(--fg2)}
+#prog:empty{display:none}
+#prog{margin:12px 0 0;font:13px/20px var(--sans);font-variant-numeric:tabular-nums;color:var(--fg2)}
 #guard{display:none;border-color:var(--acc);background:var(--raised)}
 #guard .row{display:flex;gap:8px;margin-top:12px}
 #guard input{font-family:var(--mono);letter-spacing:.1em}
 
 .est{display:flex;align-items:flex-start;gap:16px;margin:0 0 20px}
-.estt{display:flex;flex-direction:column;gap:2px;min-width:0;font:12px/20px var(--mono);color:var(--fg2)}
+.estt{display:flex;flex-direction:column;gap:2px;min-width:0;font:13px/20px var(--sans);font-variant-numeric:tabular-nums;color:var(--fg2)}
 .estt p{margin:0}.estt .e{color:var(--neg)}
-.sl{display:grid;grid-template-columns:repeat(3,1fr);gap:24px;margin:0 0 16px}
+.sl{display:grid;grid-template-columns:repeat(2,1fr);gap:16px 32px;margin:0 0 16px}
 @media(max-width:760px){.sl{grid-template-columns:1fr}}
 .sl label{display:flex;justify-content:space-between;gap:8px}.sl b{font:12px/16px var(--mono);color:var(--fg);font-weight:400;font-variant-numeric:tabular-nums}
 /* sliders: Fluent track filled with the accent up to the thumb (--p is set from the value) */
@@ -170,7 +172,7 @@ input[type=checkbox]:disabled{opacity:.4;cursor:default}
 
 .log{flex:none;display:flex;flex-direction:column}
 .log h2{margin-bottom:12px}
-#log{height:288px;overflow:auto;font:12px/20px var(--mono);color:var(--fg2)}
+#log{height:288px;overflow:auto;font:13px/22px var(--sans);font-variant-numeric:tabular-nums;color:var(--fg2)}
 #log div{display:flex;gap:12px}#log time{flex:none;color:var(--mut)}
 #log .ok{color:var(--pos)}#log .bad{color:var(--neg)}
 #ctx{position:fixed;z-index:30;min-width:168px;padding:4px;background:var(--raised);border:1px solid var(--line2);border-radius:8px;box-shadow:var(--shadow)}
@@ -178,7 +180,7 @@ input[type=checkbox]:disabled{opacity:.4;cursor:default}
 #ctx button{display:block;width:100%;padding:6px 12px;border:0;border-radius:4px;background:none;color:var(--fg);font:13px/20px var(--sans,inherit);text-align:left;cursor:pointer}
 #ctx button:hover:not(:disabled){background:var(--hover)}#ctx button:disabled{opacity:.4;cursor:default}
 #ctx hr{height:1px;margin:4px 0;border:0;background:var(--line)}
-#foot{display:none;position:fixed;left:0;right:0;bottom:0;z-index:5;flex-direction:column;justify-content:flex-end;height:32px;padding:6px 32px;box-sizing:border-box;background:var(--card);border-top:1px solid var(--line);font:12px/20px var(--mono);color:var(--fg2);cursor:pointer;white-space:nowrap;overflow:hidden}
+#foot{display:none;position:fixed;left:0;right:0;bottom:0;z-index:5;flex-direction:column;justify-content:flex-end;height:32px;padding:6px 32px;box-sizing:border-box;background:var(--card);border-top:1px solid var(--line);font:13px/20px var(--sans);font-variant-numeric:tabular-nums;color:var(--fg2);cursor:pointer;white-space:nowrap;overflow:hidden}
 #foot.show{display:flex}#foot.open{height:133px;overflow-y:auto}#foot div{display:flex;gap:12px;flex:none}#foot time{flex:none;color:var(--mut)}#foot span{overflow:hidden;text-overflow:ellipsis}
 #foot .ok{color:var(--pos)}#foot .bad{color:var(--neg)}
 #idDlg,#histDlg,#helpDlg,#fastDlg{width:min(640px,calc(100% - 32px));max-height:calc(100% - 64px);padding:24px;border:1px solid var(--line2);border-radius:8px;background:var(--card);color:var(--fg);box-shadow:var(--shadow);overflow:auto}
@@ -200,10 +202,10 @@ body.drop::after{content:attr(data-drop);position:fixed;inset:12px;z-index:9;dis
 #empty{color:var(--mut);font:13px/20px var(--sans)}
 textarea{width:100%;min-height:72px;padding:8px 12px;border:1px solid var(--line);border-bottom-color:var(--strong);border-radius:4px;background:var(--field);color:var(--fg);font:13px/20px var(--mono);resize:vertical;transition:border-color .15s var(--ease)}
 textarea:hover{background:var(--ctlh)}
-#mList{max-height:312px;overflow:auto;border:1px solid var(--line);border-radius:6px}
+#mList{display:grid;grid-template-columns:32px minmax(0,1fr) auto minmax(0,.6fr) auto;column-gap:12px;align-content:start;max-height:312px;overflow:auto;border:1px solid var(--line);border-radius:6px}
 .sub{margin-top:24px;padding-top:24px;border-top:1px solid var(--line)}
 .sub h3{margin:0;font-size:14px;line-height:20px;font-weight:500}
-.ar{display:grid;grid-template-columns:20px minmax(0,1.3fr) minmax(0,1.4fr) minmax(0,1fr) 392px;align-items:center;gap:12px;min-height:44px;padding:4px 12px;border-bottom:1px solid var(--line);font-size:13px}
+.ar{display:grid;grid-column:1/-1;grid-template-columns:subgrid;align-items:center;min-height:44px;padding:4px 12px;border-bottom:1px solid var(--line);font-size:13px}
 .ar:last-child{border-bottom:0}
 .ar.h .s{padding:0;border:0;background:none;font:inherit;color:inherit;text-align:left;cursor:pointer;white-space:nowrap}.ar.h .s:hover{color:var(--fg)}
 .ar.h{position:sticky;top:0;z-index:1;min-height:32px;background:var(--card);font-size:12px;color:var(--mut)}
@@ -215,11 +217,13 @@ textarea:hover{background:var(--ctlh)}
 .ar.none{display:block;color:var(--mut)}
 .ar:not(.h):not(.none):not(.d){cursor:pointer;transition:background-color .15s var(--ease)}.ar:not(.h):not(.none):not(.d):hover{background:var(--hover)}
 .ar:has(+ .ar.d){border-bottom-color:transparent}
-.ar .btns{flex-wrap:nowrap;justify-content:flex-end}
+.ar .btns{flex-wrap:nowrap;justify-content:flex-end;gap:2px;margin-right:-8px}
+.ar:not(.d) .btn{border-color:transparent;background:none;color:var(--fg2)}.ar:not(.d) .btn:hover:not(:disabled){background:var(--ctlh);color:var(--fg)}
+.ar:not(.d) .btn:last-child:hover:not(:disabled){color:var(--neg)}
 .ar .btn.sm{height:26px;padding:0 8px;border-radius:4px;font-size:12px}
 .ar.d{display:flex;flex-wrap:wrap;align-items:center;gap:8px;min-height:0;padding:4px 12px 12px 44px;background:var(--hover);font:12px/20px var(--mono);color:var(--fg2);user-select:text}
 .ar.d .x{flex:1 1 160px;min-width:0;overflow-wrap:anywhere}
-@media(max-width:760px){.ar{grid-template-columns:20px minmax(0,1fr) auto}.ar .m,.ar.h>:nth-child(3),.ar.h>:nth-child(4){display:none}}
+@media(max-width:760px){#mList{grid-template-columns:32px minmax(0,1fr) auto}.ar .m,.ar.h>:nth-child(3),.ar.h>:nth-child(4){display:none}}
 @media(prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}
 </style></head><body>
 <header><div class="in">
@@ -517,22 +521,18 @@ function render(){
   log.textContent='';
   foot();
   if(!entries.length){const e=document.createElement('div');e.id='empty';e.textContent=t('logEmpty');log.append(e);return}
-  for(const x of entries){
-    const row=document.createElement('div'),tm=document.createElement('time'),m=document.createElement('span');
-    tm.textContent=x.time;m.textContent=t(x.key,x.p)+(x.raw?': '+x.raw:'');
-    if(x.cls)m.className=x.cls;
-    row.append(tm,m);log.append(row);
-  }
+  log.append(...entries.map(logRow));
   log.scrollTop=atEnd?log.scrollHeight:keep;
+}
+function logRow(x){
+  const row=document.createElement('div'),tm=document.createElement('time'),m=document.createElement('span');
+  tm.textContent=x.time;m.textContent=t(x.key,x.p)+(x.raw?': '+x.raw:'');m.className=x.cls||'';
+  row.append(tm,m);return row;
 }
 // the last journal line, pinned to the bottom of the window while the journal itself is scrolled out of view
 function foot(){
   const f=$('foot'),open=f.classList.contains('open');
-  f.replaceChildren(...entries.slice(open?-6:-1).map(x=>{
-    const row=document.createElement('div'),tm=document.createElement('time'),m=document.createElement('span');
-    tm.textContent=x.time;m.textContent=t(x.key,x.p)+(x.raw?': '+x.raw:'');m.className=x.cls||'';
-    row.append(tm,m);return row;
-  }));
+  f.replaceChildren(...entries.slice(open?-6:-1).map(logRow));
   f.classList.toggle('show',!!entries.length&&!seen);
 }
 let seen=true;
@@ -574,11 +574,15 @@ function flow(){
   $('lose').textContent=swapped||(loaded&&!cur[2])?'':cur[2]?t('loseId',{id:cur[2]}):t('loseAny');
 }
 function push(key,p,cls,raw){
-  const d=new Date();
+  const d=new Date(),log=$('log'),atEnd=log.scrollTop+log.clientHeight>=log.scrollHeight-24;
+  if(log.childElementCount!==entries.length||!entries.length)log.replaceChildren(); // the "empty" line, or rows of a journal that was reset
   // a long search must not slow the window down: the oldest line goes, noise (pauses, counts) before anything that matters
-  if(entries.length>=500){const i=entries.findIndex(e=>['huntWait','huntUnknown','waitRate','huntLive'].includes(e.key));entries.splice(i<0?0:i,1)}
+  if(entries.length>=500){const i=entries.findIndex(e=>['huntWait','huntUnknown','waitRate','huntLive'].includes(e.key));entries.splice(i<0?0:i,1);log.children[i<0?0:i]?.remove()}
   entries.push({key,p,cls,raw,time:`${pad(d.getHours())}:${pad(d.getMinutes())}:${pad(d.getSeconds())}`});
-  render();
+  // only the new row is added: rebuilding 500 rows on every line slowed a long search down
+  log.append(...entries.slice(log.childElementCount).map(logRow));
+  if(atEnd)log.scrollTop=log.scrollHeight;
+  foot();
 }
 // one journal line that keeps counting while the search runs; after another entry (a pause, a find) the next count starts a new line
 function live(st){
@@ -773,7 +777,7 @@ $('updAuto').onchange=e=>{try{localStorage.setItem('updAuto',e.target.checked?'1
 api.appInfo().then(i=>{appVer=i.version;render();if($('updAuto').checked)checkUpd(false)});
 const tabs=[...document.querySelectorAll('.tabs button')];
 tabs.forEach(b=>b.onclick=()=>$(b.dataset.go).scrollIntoView({behavior:matchMedia('(prefers-reduced-motion:reduce)').matches?'auto':'smooth'}));
-const markTab=()=>{let cur=tabs[0];for(const b of tabs)if($(b.dataset.go).getBoundingClientRect().top<=110)cur=b;if(innerHeight+scrollY>=document.documentElement.scrollHeight-2)cur=tabs.at(-1);tabs.forEach(b=>b.classList.toggle('on',b===cur))};
+const markTab=()=>{let cur=tabs[0];for(const b of tabs)if($(b.dataset.go).getBoundingClientRect().top<=74)cur=b;if(innerHeight+scrollY>=document.documentElement.scrollHeight-2)cur=tabs.at(-1);tabs.forEach(b=>b.classList.toggle('on',b===cur))};
 addEventListener('scroll',markTab,{passive:true});markTab();
 $('gh').onclick=async()=>{const r=await api.openLink('github');if(r&&r.error)accErr(r)};
 $('openFound').onclick=()=>openF('found');
@@ -831,7 +835,7 @@ function renderAcc(){
       const who=div('t',a.login),note=document.createElement('small');
       note.textContent=a.err||(a.stale?t('mgrStale'):a.secret?t('mgrSecret'):a.guard?t('mgrManual'):'');
       if(a.err)note.className='e';
-      who.append(note);
+      note.title=note.textContent;who.append(note);
       const clr=Object.assign(document.createElement('button'),{className:'btn sec sm',textContent:t('mgrClear'),disabled:busy||!a.id});
       clr.onclick=()=>clearOne(a);
       const del=Object.assign(document.createElement('button'),{className:'btn sec sm',textContent:t('mgrRemove'),disabled:busy});
